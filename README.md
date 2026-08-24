@@ -1,80 +1,81 @@
-# finquack
+# FinQuack API
 
-This project uses Quarkus, the Supersonic Subatomic Java Framework.
+A RESTful personal finance management API built with Java and Quarkus.
 
-If you want to learn more about Quarkus, please visit its website: <https://quarkus.io/>.
+FinTrack is a backend project designed to manage users, financial categories, and transactions while applying good practices in REST API development, object-relational mapping, validation, and business rules.
 
-## Running the application in dev mode
+> 🚧 This project is currently under development.
 
-You can run your application in dev mode that enables live coding using:
+---
 
-```shell script
-./mvnw quarkus:dev
-```
+## 🚀 Technologies
 
-> **_NOTE:_**  Quarkus now ships with a Dev UI, which is available in dev mode only at <http://localhost:8080/q/dev/>.
+- Java
+- Quarkus
+- Hibernate ORM with Panache
+- Jakarta REST (JAX-RS)
+- Jakarta Persistence (JPA)
+- Jakarta Bean Validation
+- MariaDB
+- Maven
+- Swagger / OpenAPI
 
-## Packaging and running the application
+---
 
-The application can be packaged using:
+## 📌 Features
 
-```shell script
-./mvnw package
-```
+### Users
 
-It produces the `quarkus-run.jar` file in the `target/quarkus-app/` directory.
-Be aware that it’s not an _über-jar_ as the dependencies are copied into the `target/quarkus-app/lib/` directory.
+- Create users
+- List all users
+- Find users by ID
+- Find users by name
+- Find users by email
+- Update user information
+- Change password
+- Password recovery
 
-The application is now runnable using `java -jar target/quarkus-app/quarkus-run.jar`.
+### Categories
 
-If you want to build an _über-jar_, execute the following command:
+- Create categories
+- Associate categories with users
+- List categories belonging to a specific user
+- Validate category ownership
 
-```shell script
-./mvnw package -Dquarkus.package.jar.type=uber-jar
-```
+### Transactions
 
-The application, packaged as an _über-jar_, is now runnable using `java -jar target/*-runner.jar`.
+- Create financial transactions
+- Associate transactions with users
+- Associate transactions with categories
+- Support income and expense transaction types
+- Automatically record transaction creation time
+- Validate that a category belongs to the user creating the transaction
 
-## Creating a native executable
+---
 
-You can create a native executable using:
+## 🏗️ Project Structure
 
-```shell script
-./mvnw package -Dnative
-```
+The project follows a layered architecture:
 
-Or, if you don't have GraalVM installed, you can run the native executable build in a container using:
-
-```shell script
-./mvnw package -Dnative -Dquarkus.native.container-build=true
-```
-
-You can then execute your native executable with: `./target/finquack-1.0.0-SNAPSHOT-runner`
-
-If you want to learn more about building native executables, please consult <https://quarkus.io/guides/maven-tooling>.
-
-## Related Guides
-
-- REST ([guide](https://quarkus.io/guides/rest)): Build RESTful web services and APIs using Jakarta REST (formerly JAX-RS)
-- SmallRye OpenAPI ([guide](https://quarkus.io/guides/openapi-swaggerui)): Generate OpenAPI schemas and serve Swagger UI for REST API documentation
-- JDBC Driver - MariaDB ([guide](https://quarkus.io/guides/datasource)): Connect to the MariaDB database via JDBC
-- Hibernate ORM with Panache ([guide](https://quarkus.io/guides/hibernate-orm-panache)): Simplified JPA/Hibernate data access layer with active record and repository patterns
-- SmallRye JWT ([guide](https://quarkus.io/guides/security-jwt)): Secure your applications with JSON Web Token
-
-## Provided Code
-
-### Hibernate ORM
-
-Create your first JPA entity
-
-[Related guide section...](https://quarkus.io/guides/hibernate-orm)
-
-
-[Related Hibernate with Panache section...](https://quarkus.io/guides/hibernate-orm-panache)
-
-
-### REST
-
-Easily start your REST Web Services
-
-[Related guide section...](https://quarkus.io/guides/getting-started-reactive#reactive-jax-rs-resources)
+```text
+src/main/java
+└── br.com.finquack
+    ├── entity
+    │   ├── Usuario.java
+    │   ├── Category.java
+    │   └── Transaction.java
+    │
+    ├── repository
+    │   ├── UsuarioRepository.java
+    │   ├── CategoryRepository.java
+    │   └── TransactionRepository.java
+    │
+    ├── service
+    │   ├── UsuarioService.java
+    │   ├── CategoryService.java
+    │   └── TransactionService.java
+    │
+    └── resource
+        ├── UsuarioResource.java
+        ├── CategoryResource.java
+        └── TransactionResource.java
